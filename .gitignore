@@ -1,0 +1,30 @@
+# Local configuration (may hold machine-specific paths / overrides) — copy from config.example.py
+config.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# RAG cache & secrets
+parsed_corpus.pkl
+*.pkl
+.env
+
+# Datasets & corpus (provided on request — not committed)
+data/*.csv
+data/*.xlsx
+papers/*.pdf
+stage1_state_microstructure/*.csv
+stage2_constitutive/*.xlsx
+
+# Generated Stage-2 data artefacts (only the .txt reports are kept)
+results/**/*.xlsx
+results/**/*.csv
+
+# OS
+.DS_Store

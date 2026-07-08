@@ -1,0 +1,317 @@
+TEST SET EVALUATION - Nanowire Sintering Study (dtheta only)
+============================================================
+
+Test dataset: C:/Users/spartacus/Desktop/Soumik/RAG/Nanowire_sintering_theta_t_h2_pred_mid_temp_v2R_dt_ps/runtheLLM\testing.csv
+Test samples: 1491
+
+
+Top 20 Model Test Results (dtheta only):
+============================================================
+
+RANK 1:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 + a1 * (1 / R) + a2 * T + a3 * theta_0 * t
+
+    return h_2
+
+Optimized Parameters: [-0.03100667757718778, 0.20113183162205284, 2.4000691970072883e-05, 1.5359419093322265e-08]
+Test MSE - dtheta: 9.974103e-06
+Test R² - dtheta: 0.528507
+------------------------------------------------------------
+
+RANK 2:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 + a1 * (1 / R) + a2 * T + a3 * theta_0 * t
+
+    return h_2
+
+Optimized Parameters: [-0.03100667757718778, 0.20113183162205284, 2.4000691970072883e-05, 1.5359419093322265e-08]
+Test MSE - dtheta: 9.974103e-06
+Test R² - dtheta: 0.528507
+------------------------------------------------------------
+
+RANK 3:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 - a1 * R + a2 * T + a3 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [0.010069517984816478, 0.0020668089343643414, 2.4000692077805435e-05, 1.5648819103904505e-06]
+Test MSE - dtheta: 1.151156e-05
+Test R² - dtheta: 0.455829
+------------------------------------------------------------
+
+RANK 4:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    # Nonlinear effect of radius (R) and positive linear relationships
+    h_2 = a0 * (R ** a1) + a2 * T + a3 * theta_0 + (a2 * t)
+
+    return h_2
+
+Optimized Parameters: [28125405525710.73, -17.70942418337, 2.48369266383943e-06, -2.2006371288564264e-05]
+Test MSE - dtheta: 1.476172e-05
+Test R² - dtheta: 0.302188
+------------------------------------------------------------
+
+RANK 5:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (R ** 2) + a1 * T + a2 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [-0.00010016992802515323, 2.3844620868978985e-05, -6.535749491824696e-08, 1.5354470092271305e-06]
+Test MSE - dtheta: 1.236101e-05
+Test R² - dtheta: 0.415674
+------------------------------------------------------------
+
+RANK 6:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * R + a1 * T + a2 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [-0.0014992752033465802, 2.9321320700014768e-05, 1.2105087830346784e-05, 2.8631317914009854e-06]
+Test MSE - dtheta: 1.219644e-05
+Test R² - dtheta: 0.423454
+------------------------------------------------------------
+
+RANK 7:
+Model Code:
+
+def h_2(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * R**(-1) + a1 * (T**a2) + a3 * theta_0 * t
+
+    return h_2
+
+Optimized Parameters: [-0.0014992752033465802, 2.9321320700014768e-05, 1.2105087830346784e-05, 2.8631317914009854e-06]
+Test MSE - dtheta: 1.219644e-05
+Test R² - dtheta: 0.423454
+------------------------------------------------------------
+
+RANK 8:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    h_2 = a0 * (R ** a1) * (T ** a2) * (theta_0 ** a3) * t
+    
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 9:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (R ** a1) * (T ** a2) * (theta_0 ** a3) * t
+
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 10:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    h_2 = a0 * (R ** a1) * (T ** a2) * (theta_0 ** a3) * t
+    
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 11:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (R**a1) * (T**a2) * (theta_0**a3) * t
+
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 12:
+Model Code:
+
+def h_2(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    h_2 = a0 * (1 / R) + a1 * T + a2 * theta_0 + a3 * t
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 13:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    h_2 = a0 * (R ** a1) * (T ** a2) * (theta_0 ** a3) * t
+    return h_2
+
+Optimized Parameters: [6.2751953528089174e-12, -5.546782274779676, 4.00458522004212, 0.002607705712553449]
+Test MSE - dtheta: 8.768514e-06
+Test R² - dtheta: 0.585497
+------------------------------------------------------------
+
+RANK 14:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    h_2 = a0 * (1 / R) * (T**a1) * (theta_0**a2) * (t**a3)
+    
+    return h_2
+
+Optimized Parameters: [1.9693002834333995e-13, 4.019980151079718, 0.0026290398643262886, 0.03814380978585605]
+Test MSE - dtheta: 1.326248e-05
+Test R² - dtheta: 0.373060
+------------------------------------------------------------
+
+RANK 15:
+Model Code:
+
+def h_2(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    # Assuming a simple model where:
+    # dtheta is negatively correlated with radius R (1/R)
+    # dtheta is positively correlated with temperature T and sintering time t (T and t)
+    # dtheta is positively correlated with initial angle theta_0 (theta_0)
+    
+    h_2 = a0 * (1 / R) + a1 * T + a2 * theta_0 + a3 * t
+    
+    return h_2
+
+Optimized Parameters: [1.9693002834333995e-13, 4.019980151079718, 0.0026290398643262886, 0.03814380978585605]
+Test MSE - dtheta: 1.326248e-05
+Test R² - dtheta: 0.373060
+------------------------------------------------------------
+
+RANK 16:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (R ** -2) + a1 * T + a2 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [0.5050463525730323, 4.395259694024896e-06, -4.328615746710985e-05, -3.1795492690694683e-06]
+Test MSE - dtheta: 1.804541e-05
+Test R² - dtheta: 0.146963
+------------------------------------------------------------
+
+RANK 17:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (R ** -2) + a1 * T + a2 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [0.5050463525730323, 4.395259694024896e-06, -4.328615746710985e-05, -3.1795492690694683e-06]
+Test MSE - dtheta: 1.804541e-05
+Test R² - dtheta: 0.146963
+------------------------------------------------------------
+
+RANK 18:
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) + a1 * (T ** 2) + a2 * theta_0 + a3 * t
+
+    return h_2
+
+Optimized Parameters: [0.03037938853953873, 1.2411132792863134e-08, -3.927820349203069e-05, -2.742317854291475e-06]
+Test MSE - dtheta: 1.793951e-05
+Test R² - dtheta: 0.151969
+------------------------------------------------------------
+
+RANK 19:
+Model Code:
+
+import numpy as np
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+    
+    # Example of a potential relationship
+    h_2 = a0 * (1 / R) + a1 * T + a2 * theta_0 + a3 * np.log(t + 1)
+    
+    return h_2
+
+Optimized Parameters: [0.061637920779521495, 9.457708827645906e-06, -3.2036270923720866e-05, -0.0010223772464657305]
+Test MSE - dtheta: 1.993364e-05
+Test R² - dtheta: 0.057703
+------------------------------------------------------------
+
+RANK 20:
+Model Code:
+
+import numpy as np
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.log(R + 1) * (T ** a1) * (theta_0 ** a2) * (t ** a3)
+
+    return h_2
+
+Optimized Parameters: [5.825532281246455e-15, 4.047632568572571, 0.0026282538815206257, 0.03629550841895647]
+Test MSE - dtheta: 1.861445e-05
+Test R² - dtheta: 0.120063
+------------------------------------------------------------
+

@@ -1,0 +1,29 @@
+IMPROVED MODEL - Nanowire Sintering Study (delta Only)
+============================================================
+
+Iterative Optimization Results:
+  Iterations completed: 0
+  Target achieved: True
+
+Model Code:
+
+def model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_1 = a0 * (1 / R)**a1 * (T**a2) * (1 / (1 + a3 * theta_0)) * (t**a3)
+
+    return h_1
+
+
+Optimized Parameters: [7.866936228485113e-21, 6.483408523479145, 8.389993556883502, 5.2815252601512564e-05]
+
+Train Performance:
+  ddelta R²: 0.996048
+  ddelta MSE: 5.175148e-07
+
+Validation Performance:
+  ddelta R²: 0.994599
+  ddelta MSE: 3.083033e-07
+
+Training Configuration:
+  Target variable: ddelta

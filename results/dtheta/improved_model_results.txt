@@ -1,0 +1,51 @@
+IMPROVED MODEL - Nanowire Sintering Study (theta Only)
+============================================================
+
+Iterative Optimization Results:
+  Iterations completed: 3
+  Target achieved: True
+
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R) ** a1 * (T ** a2) * np.log(t + 1) +
+            a3 * T * np.sqrt(theta_0) * (1 / R ** a4) +
+            a5 * (theta_0 ** 2) * t * np.exp(-a6 / R))
+
+    return h_2
+
+
+Optimized Parameters: [7.668452600036074e-10, 5.492962764160785, 3.971378817774457, 0.11225103245420673, 6.33671063204306, -1.5002740884513532e-12, -47.05856202921235]
+
+Train Performance:
+  dtheta R²: 0.988902
+  dtheta MSE: 6.246037e-07
+
+Validation Performance:
+  dtheta R²: 0.988895
+  dtheta MSE: 3.574771e-07
+
+Training Configuration:
+  Target variable: dtheta
+
+============================================================
+PHASE 3 TEST SET PERFORMANCE (dtheta Only):
+  dtheta MSE: 2.739673e-07
+  dtheta R²: 0.987049
+
+============================================================
+PHASE 3 TEST SET PERFORMANCE (dtheta Only):
+  dtheta MSE: 2.739673e-07
+  dtheta R²: 0.987049
+
+============================================================
+PHASE 3 TEST EXTRAPOLATION SET PERFORMANCE (dtheta Only):
+  dtheta MSE: 4.854728e-03
+  dtheta R²: -1.677235
+
+============================================================
+PHASE 3 TEST EXTRAPOLATION SET PERFORMANCE (dtheta Only):
+  dtheta MSE: 3.317563e-03
+  dtheta R²: -1.464123

@@ -1,0 +1,359 @@
+Equation refinement - Nanowire Sintering Study (dtheta only)
+============================================================
+
+
+Top 20 Model Generation Results (dtheta Only):
+Rank 1:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R) ** a1 * (T ** a2) * np.log(t + 1) +
+            a3 * T * np.sqrt(theta_0) * (1 / R ** a4) +
+            a5 * (theta_0 ** 2) * t * np.exp(-a6 / R))
+
+    return h_2
+
+Optimized Parameters: [7.668452600036074e-10, 5.492962764160785, 3.971378817774457, 0.11225103245420673, 6.33671063204306, -1.5002740884513532e-12, -47.05856202921235]
+Train R² - dtheta: 0.9889
+Train MSE - dtheta: 6.246037e-07
+
+Validation R² - dtheta: 0.9889
+Validation MSE - dtheta: 3.574771e-07
+
+Rank 2:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R) ** a1 * (T ** a2) * (theta_0 ** a3) * np.log(t + 1) + 
+           a4 * T * np.sqrt(theta_0) * (1 / R) + 
+           a5 * (theta_0 ** 2) * (t ** a6) + 
+           a6 * (T ** 2) / (1 + R))
+
+    return h_2
+
+Optimized Parameters: [3.1689407648354882e-06, 8.380652837466526, 3.4957849770224416, 0.15032495614382946, -1.4979915125756101e-05, 5.809950038652628e-07, 1.6192578097820485e-07]
+Train R² - dtheta: 0.8093
+Train MSE - dtheta: 1.072977e-05
+
+Validation R² - dtheta: 0.8623
+Validation MSE - dtheta: 4.433830e-06
+
+Rank 3:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R)**a1 * T**a2 * theta_0**a3 * np.log(t + 1) + a4 * T * theta_0 * t * np.exp(-a5 / R) + a5 * (1 / R**2) * (T + theta_0) * np.log(T + theta_0)
+
+    return h_2
+
+Optimized Parameters: [1.2705164987185249e-19, 9.164073111550213, 8.317952559922034, 0.123121731514092, -1.227911734385021e-10, 0.00011029429981343987]
+Train R² - dtheta: 0.7841
+Train MSE - dtheta: 1.215045e-05
+
+Validation R² - dtheta: 0.8242
+Validation MSE - dtheta: 5.660378e-06
+
+Rank 4:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R)**a1 * (T ** a2) + 
+            a3 * (theta_0 ** 2) * np.log(t + 1) + 
+            a4 * T * (1 / R) + 
+            a5 * theta_0 * t)
+
+    return h_2
+
+Optimized Parameters: [6995.612927420651, 1.0000000442362118, 1.000000028712049, 1.643394070598851e-08, -6995.613461630398, 1.4851329190854786e-08]
+Train R² - dtheta: 0.8297
+Train MSE - dtheta: 9.585081e-06
+
+Validation R² - dtheta: 0.8167
+Validation MSE - dtheta: 5.900877e-06
+
+Rank 5:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) ** a1 * (T ** a2) * (theta_0 ** a3) * np.log(t + 1) + a4 * T * (theta_0 * t) + a5 * (1 / R**2) * np.exp(-theta_0 / T)
+
+    return h_2
+
+Optimized Parameters: [1.621324394774716e-17, 5.723283978289439, 6.578944699822599, 0.1508889237653616, -1.0928964146476045e-10, 0.3532197194951405]
+Train R² - dtheta: 0.6969
+Train MSE - dtheta: 1.705991e-05
+
+Validation R² - dtheta: 0.8145
+Validation MSE - dtheta: 5.970039e-06
+
+Rank 6:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) ** a1 * np.log(T + 1) + a2 * (T ** a3) * (theta_0 ** 2) * np.exp(-a4 / R) + a5 * t
+
+    return h_2
+
+Optimized Parameters: [541.2551823725593, 6.19304262849354, -36493.42347200623, -4.902221586060796, -47.91547557839798, 8.509857029270943e-07]
+Train R² - dtheta: 0.5374
+Train MSE - dtheta: 2.603208e-05
+
+Validation R² - dtheta: 0.7725
+Validation MSE - dtheta: 7.322562e-06
+
+Rank 7:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6, a7):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R ** a1) * (T ** a2) * (theta_0 ** a3) +
+            a4 * np.log(T + 1) * t ** a5 * theta_0 +
+            a6 * (1 / R) * (T ** 2) + 
+            a7 * np.exp(-theta_0 / T) * np.log(t + 1))
+
+    return h_2
+
+Optimized Parameters: [27.75852011256388, 19.745014104170593, 4.741201710886625, 0.1470158331869872, -6.4818002908836675e-06, 2.334394837671044e-07, 1.4077986957558856e-07, -0.00017202878492217369]
+Train R² - dtheta: 0.7457
+Train MSE - dtheta: 1.430942e-05
+
+Validation R² - dtheta: 0.7684
+Validation MSE - dtheta: 7.455292e-06
+
+Rank 8:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.log(T + 1) * (1 / R**a1) + a2 * T**a3 * theta_0**0.5 * t**a4 + a5 * (1 / R) * theta_0 * t
+
+    return h_2
+
+Optimized Parameters: [18467.882746588242, 8.042444929435456, 9.31258457706717e-25, 7.056687463992259, 0.23661757032705458, -6.817103470894568e-07]
+Train R² - dtheta: 0.5858
+Train MSE - dtheta: 2.331017e-05
+
+Validation R² - dtheta: 0.7683
+Validation MSE - dtheta: 7.460071e-06
+
+Rank 9:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) + a1 * np.log(T + 1) + a2 * (theta_0 ** 2) * t + a3 * (T ** 2) * (1 / R)
+
+    return h_2
+
+Optimized Parameters: [0.10746325363176436, -0.0027085706389483456, 2.4158002589005845e-10, 2.58084975324248e-07]
+Train R² - dtheta: 0.7566
+Train MSE - dtheta: 1.370075e-05
+
+Validation R² - dtheta: 0.7523
+Validation MSE - dtheta: 7.972200e-06
+
+Rank 10:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+    
+    h_2 = a0 * (1 / R**a1) * (T ** a2) * (theta_0 ** a3) * (t ** a4) + a5 * np.log(T + 1) * np.exp(-theta_0 / T) + a6 * (1 / R) * (theta_0 * t)
+
+    return h_2
+
+Optimized Parameters: [6.660128818372349e-09, 7.612551122299198, 4.361846249151867, 0.13141920378505667, 0.12927728493143484, 0.0005344395008191543, -6.698780536480402e-07]
+Train R² - dtheta: 0.6388
+Train MSE - dtheta: 2.032964e-05
+
+Validation R² - dtheta: 0.7498
+Validation MSE - dtheta: 8.055192e-06
+
+Rank 11:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) ** a1 * (T ** a2) * (theta_0 ** a3) * np.log(t + 1) + a4 * (T ** 2) * theta_0 * t + a5 * np.exp(-theta_0 / T)
+
+    return h_2
+
+Optimized Parameters: [1.4696373471470899e-12, 6.0707042387885, 5.0081582721910936, 0.13295357100601168, -1.528024049935697e-13, 0.003038590460697028]
+Train R² - dtheta: 0.6217
+Train MSE - dtheta: 2.129096e-05
+
+Validation R² - dtheta: 0.7396
+Validation MSE - dtheta: 8.381804e-06
+
+Rank 12:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * np.log(R + 1) + a1 * (T ** 2) * (1 / R) + a2 * (theta_0 ** 2) * t + 
+            a3 * T * np.sqrt(theta_0) + a4 * (1 / R) * np.log(t + 1) + a5)
+
+    return h_2
+
+Optimized Parameters: [-0.007568317451840081, 2.2792610359255884e-07, -6.795506592733936e-11, -9.387923632845035e-08, 0.00761268497122021, 0.009171906962929308]
+Train R² - dtheta: 0.7560
+Train MSE - dtheta: 1.373212e-05
+
+Validation R² - dtheta: 0.7395
+Validation MSE - dtheta: 8.386000e-06
+
+Rank 13:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.log(R + 1) * (T ** a1) * (theta_0 ** a2) * (t ** a3) * (1 / R ** a4) + a5 * T * theta_0 * (t ** 2)
+
+    return h_2
+
+Optimized Parameters: [3.808489551068083e-09, 3.9592712615484027, 0.006794902392842563, 0.044635264878089775, 5.863006578825445, -5.966913164642519e-15]
+Train R² - dtheta: 0.5409
+Train MSE - dtheta: 2.583648e-05
+
+Validation R² - dtheta: 0.7308
+Validation MSE - dtheta: 8.665305e-06
+
+Rank 14:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+
+    h_2 = (a0 * (1 / R ** a1) * (T ** a2) * (theta_0 ** a3) * (np.log(t + 1) ** a4) + 
+           a5 * (T ** 2) * np.sqrt(theta_0) * t + 
+           a6 * (theta_0 ** 2) * (1 / R) * np.log(R + 1))
+
+    return h_2
+
+Optimized Parameters: [3.2617224187745437e-09, 5.469784427529522, 3.9541260523338195, 0.008127345041096754, 0.23637423414226683, -2.0233474328719073e-14, -6.795103019664443e-08]
+Train R² - dtheta: 0.5409
+Train MSE - dtheta: 2.583568e-05
+
+Validation R² - dtheta: 0.7308
+Validation MSE - dtheta: 8.665943e-06
+
+Rank 15:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.log(R + 1) * (T ** a1) * (theta_0 ** a2) * (t ** a3) * (1 / R ** a4) + a5 * (T ** 2) * theta_0 * t
+
+    return h_2
+
+Optimized Parameters: [3.6573696389094676e-09, 3.9711566095366635, 0.005928871444289695, 0.04290286069706739, 5.875691454748407, -4.329150019956433e-15]
+Train R² - dtheta: 0.5409
+Train MSE - dtheta: 2.583792e-05
+
+Validation R² - dtheta: 0.7308
+Validation MSE - dtheta: 8.666616e-06
+
+Rank 16:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.log(R + 1) * (T ** a1) * (theta_0 ** a2) * (t ** a3) * (1 / R) ** a4
+
+    return h_2
+
+Optimized Parameters: [3.8903058062347815e-09, 3.98020393079291, 0.002626263048449659, 0.04078094088428338, 5.925056044495557]
+Train R² - dtheta: 0.5409
+Train MSE - dtheta: 2.583836e-05
+
+Validation R² - dtheta: 0.7308
+Validation MSE - dtheta: 8.666979e-06
+
+Rank 17:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R) ** a1 * (T ** a2) * (theta_0 ** a3) * (t ** a4)
+
+    return h_2
+
+Optimized Parameters: [3.771047786564264e-09, 5.531998972797689, 3.9802058920948, 0.002626300499986359, 0.04078074694669793]
+Train R² - dtheta: 0.5409
+Train MSE - dtheta: 2.583812e-05
+
+Validation R² - dtheta: 0.7308
+Validation MSE - dtheta: 8.667067e-06
+
+Rank 18:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5, a6):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * np.exp(-a1 / R) * (T ** a2) * (theta_0 ** a3) * (t ** a4) + a5 * np.log(T + 1) * theta_0 * t + a6 * (1 / R) * T * theta_0
+
+    return h_2
+
+Optimized Parameters: [1.351558245826599e-16, -47.869112076122455, 3.9144650416051543, 0.012094057721705614, 0.045059395952294676, -7.528095210263367e-10, -1.0789072766788854e-08]
+Train R² - dtheta: 0.5410
+Train MSE - dtheta: 2.583424e-05
+
+Validation R² - dtheta: 0.7301
+Validation MSE - dtheta: 8.687318e-06
+
+Rank 19:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R**2) + a1 * np.log(T + 1) + a2 * (theta_0 ** a3) * t + a4 * T * (1 / R)
+
+    return h_2
+
+Optimized Parameters: [0.11803631652804637, -0.00252518856791824, 8.49097865874822e-07, 0.02057593769994939, 0.0003033751724884219]
+Train R² - dtheta: 0.7420
+Train MSE - dtheta: 1.451976e-05
+
+Validation R² - dtheta: 0.7283
+Validation MSE - dtheta: 8.746225e-06
+
+Rank 20:
+Model Code:
+
+def improved_model(X, a0, a1, a2, a3, a4, a5):
+    R, T, theta_0, t = X
+
+    h_2 = a0 * (1 / R**a1) * (T ** a2) * (theta_0 ** a3) * np.log(t + 1) + a4 * (T**2) * (theta_0 * t) - a5 * (1 / R) * (T * theta_0)
+
+    return h_2
+
+Optimized Parameters: [1.757331093522743e-10, 5.15307279778844, 4.086244505502098, 0.012733053415305035, -7.96152436867876e-14, -2.2740939961468783e-07]
+Train R² - dtheta: 0.5349
+Train MSE - dtheta: 2.617350e-05
+
+Validation R² - dtheta: 0.7230
+Validation MSE - dtheta: 8.917327e-06
+

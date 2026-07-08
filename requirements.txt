@@ -1,0 +1,24 @@
+# Core scientific stack
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+openpyxl
+
+# Symbolic regression (Stage 2) - requires a working Julia install (auto-bootstrapped)
+pysr
+sympy
+
+# LLM + RAG knowledge extraction (Stage 1)
+openai>=1.0.0
+llama-index-core
+llama-index-llms-openai
+llama-index-embeddings-openai
+llama-index-postprocessor-flag-embedding-reranker
+llama-parse
+FlagEmbedding
+nest_asyncio
+
+# Notebook
+jupyter
