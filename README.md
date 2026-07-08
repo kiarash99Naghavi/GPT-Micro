@@ -8,7 +8,7 @@ discovery of constitutive models in manufacturing.**
 GPT-Micro autonomously discovers **de-novo constitutive models** by integrating (i) LLM-driven
 semantic knowledge extraction from the literature, (ii) enforcement of thermodynamics-based
 conservation laws, and (iii) small high-fidelity datasets, with LLM-driven generation and
-refinement of model hypotheses. This repository is the clean, reproducible implementation of the
+refinement of model hypotheses. This repository is the implementation of the
 paper's nanowire-sintering case studies.
 
 ---
