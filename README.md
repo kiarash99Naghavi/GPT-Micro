@@ -3,6 +3,8 @@
 **A large language paradigm for accelerated, inexpensive, and thermodynamics-consistent
 discovery of constitutive models in manufacturing.**
 
+<img width="1422" height="433" alt="image" src="https://github.com/user-attachments/assets/9312f89a-e003-400e-961f-39e9697985c3" />
+
 GPT-Micro autonomously discovers **de-novo constitutive models** by integrating (i) LLM-driven
 semantic knowledge extraction from the literature, (ii) enforcement of thermodynamics-based
 conservation laws, and (iii) small high-fidelity datasets, with LLM-driven generation and
