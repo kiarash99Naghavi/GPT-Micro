@@ -190,11 +190,31 @@ Results (text reports) for every case are under `results/<case>/`.
 
 ## Data and PDFs
 
-The **high-fidelity MD datasets**, the derived **CSV/Excel
-files**, and the **legacy PDF corpus** are not committed. See [`data/README.md`](data/README.md)
-for the expected file schema.
+The **high-fidelity MD datasets** and the derived **CSV/Excel files** are hosted on Hugging Face:
 
-> **The datasets and PDF corpus will be provided at request.**
+> **📦 Download the dataset here: https://huggingface.co/datasets/Kiarash99/GPTMicro-Nanowire-Sintering**
+
+Download the data from the link above and place the files into this repo's `data/` folder before
+running the case studies. The Hugging Face folders map onto the files each script expects
+(see [`data/README.md`](data/README.md) for the schema):
+
+| Hugging Face folder | Put into | Used by |
+|---|---|---|
+| `nanowire_ddelta/*.csv` | `data/ddelta/` | `stage1_state_microstructure/discover_ddelta.py` |
+| `nanowire_dtheta/*.csv` | `data/dtheta/` | `stage1_state_microstructure/discover_dtheta.py` |
+| `D_eff_symbolic_regression/R_with_x1_x2_x3.xlsx` | `data/D_eff/` | `stage2_constitutive/symreg_D_eff.py` |
+| `tau_eff_symbolic_regression/R_with_x1_x2_x3.xlsx` | `data/tau_eff/` | `stage2_constitutive/symreg_tau_eff.py` |
+| `raw_md_trajectories/*.csv` | `data/raw/` | source MD trajectories (reference) |
+
+Quick download with the Hugging Face CLI:
+
+```bash
+pip install -U huggingface_hub
+hf download Kiarash99/GPTMicro-Nanowire-Sintering --repo-type dataset --local-dir data/
+```
+
+The **legacy PDF corpus** used for RAG is not included and is **provided on request**
+(see [`papers/README.md`](papers/README.md)).
 
 ---
 
