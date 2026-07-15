@@ -16,7 +16,7 @@ paper's nanowire-sintering case studies.
 ## Citation
 
 This code accompanies the following paper. The included [`GPT-Micro.pdf`](GPT-Micro.pdf) is a
-**preprint** of the work. **If you use this code, the method, or any derived
+**preprint** of the work (journal submission is under review). **If you use this code, the method, or any derived
 results, please cite our work:**
 
 ```bibtex
@@ -27,7 +27,7 @@ results, please cite our work:**
   year={2026}
 }
 ```
-The journal submission is under review.
+
 ---
 
 ## Method
