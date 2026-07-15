@@ -27,7 +27,7 @@ results, please cite our work:**
   year={2026}
 }
 ```
-
+The journal submission is under review.
 ---
 
 ## Method
